@@ -1,19 +1,24 @@
-- name: No AI Marks
-  # You may pin to the exact commit or the version.
-  # uses: mishan/no-ai-marks@747c07a76d2ad6471fa73779dc8de97fbcb4aefe
-  uses: mishan/no-ai-marks@v0.1.1
-  with:
-    # Config file path. Default is .github/no-ai-marks.toml or .no-ai-marks.toml if either exists.
-    config: # optional, default is 
-    # Comma-separated list of what to check: commits, pr, branch, files.
-    checks: commits,pr,branch,files
-    # Files to scan. changed: only lines added in the commit range. all: every tracked file.
-    scope: all
-    # Lowest severity that fails the step: error or warning. Overrides the config file.
-    fail-on: warning
-    # Override the base commit worked out from the event.
-    base: # optional, default is 
-    # Override the head commit worked out from the event.
-    head: # optional, default is 
-    # Python 3.11+ interpreter. Default is python3 or python on PATH if new enough, otherwise one installed by actions/setup-python.
-    python: # optional, default is 
+name: No AI Marks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+ scan:
+    runs-on: ubuntu-latest 
+    steps:
+      - name: No AI Marks
+        uses: actions/checkout@v4
+
+      - name: No AI Marks
+        uses: mishan/no-ai-marks@v0.1.1
+        with:
+            config: # optional, default is 
+            checks: commits,pr,branch,files
+            scope: all
+            fail-on: warning
+            base: # optional, default is 
+            head: # optional, default is 
+            python: # optional, default is 
